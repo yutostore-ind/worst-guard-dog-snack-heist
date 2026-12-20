@@ -315,6 +315,8 @@ def main():
     except OSError:
         out = "entry.png"
         size = write_png(out)
+    if size > 1024 * 1024:
+        raise SystemExit(f"entry.png is {size} bytes, over the 1 MiB gate")
     print(f"wrote {out}: {W}x{H} PNG, {size} bytes")
 
 
